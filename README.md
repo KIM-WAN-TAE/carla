@@ -15,6 +15,53 @@ validation of autonomous driving systems. In addition to open-source code and pr
 vehicles) that were created for this purpose and can be used freely. The simulation platform supports flexible specification of sensor suites and
 environmental conditions.
 
+## Client and simulator walkthrough
+
+An Unreal server owns the simulated world. A Python client can inspect that world, request actor changes and receive sensor frames. Start with a read-only query before running a driving example.
+
+**Fork and contribution** · This is a reference fork of [CARLA](https://github.com/carla-simulator/carla). The simulator, examples and assets come from the upstream project. No original simulator feature is claimed here.
+
+[`config.py`](PythonAPI/util/config.py) · [`Client.cpp`](PythonAPI/carla/source/libcarla/Client.cpp) · [`Client.cpp`](LibCarla/source/carla/client/detail/Client.cpp) · [`CarlaServer.cpp`](Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Server/CarlaServer.cpp)
+
+## System architecture
+
+The RPC path carries requests such as a map query. Sensor data returns through callbacks. A working RPC connection alone cannot confirm that a camera is streaming.
+
+```mermaid
+flowchart TD
+    A["Python client"] -->|API call| B["LibCarla"]
+    B -->|RPC| C["Unreal server"]
+    C --> D["World and actors"]
+    D --> E["Sensor stream"]
+    E -->|frames| A
+```
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch master --single-branch https://github.com/KIM-WAN-TAE/carla.git
+cd carla
+```
+
+</details>
+
+Run from the repository root.
+
+```bash
+python3 -m py_compile PythonAPI/util/config.py PythonAPI/examples/manual_control.py
+```
+
+Python 3 checks the two client entry points without importing the simulator bindings. Success produces no terminal output.
+
+### Run the system
+
+Start a matching CARLA server and install its Python package. From this checkout run `python3 PythonAPI/util/config.py --host 127.0.0.1 --port 2000 --inspect`. Check the reported map and server version. The interactive [manual control example](PythonAPI/examples/manual_control.py) also needs a display, NumPy and Pygame. Use the build instructions below for this Unreal branch.
+
+---
+
 [![CARLA Video](Docs/img/video_thumbnail_0910.jpg)](https://www.youtube.com/watch?v=7jej46ALVRE)
 
 If you want to benchmark your model in the same conditions as in our CoRL’17
