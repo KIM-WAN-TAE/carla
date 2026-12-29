@@ -17,11 +17,21 @@ environmental conditions.
 
 ## Client and simulator walkthrough
 
-An Unreal server owns the simulated world. A Python client can inspect that world, request actor changes and receive sensor frames. Start with a read-only query before running a driving example.
+Use this fork to test a driving client against a simulated town before connecting perception or planning code. The Unreal server owns the world. Python requests changes and receives observations.
+
+> **Example** · If the map name appears but no images arrive, the client can reach the server. Check whether a camera actor was created and a listener registered before changing the connection settings.
+
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Inspect the world](PythonAPI/util/config.py) | Read the map and simulator version with `--inspect` before spawning any actors. |
+| [Trace a request](PythonAPI/carla/source/libcarla/Client.cpp) | Follow a Python method into the C++ client, which forwards the request to the simulator. |
+| [Receive frames](PythonAPI/examples/manual_control.py) | Register a sensor callback and display the frames as they arrive. |
 
 **Fork and contribution** · This is a reference fork of [CARLA](https://github.com/carla-simulator/carla). The simulator, examples and assets come from the upstream project. No original simulator feature is claimed here.
 
-[`config.py`](PythonAPI/util/config.py) · [`Client.cpp`](PythonAPI/carla/source/libcarla/Client.cpp) · [`Client.cpp`](LibCarla/source/carla/client/detail/Client.cpp) · [`CarlaServer.cpp`](Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Server/CarlaServer.cpp)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -35,6 +45,13 @@ flowchart TD
     D --> E["Sensor stream"]
     E -->|frames| A
 ```
+
+<details>
+<summary>Source files</summary>
+
+[`config.py`](PythonAPI/util/config.py) · [`Client.cpp`](PythonAPI/carla/source/libcarla/Client.cpp) · [`Client.cpp`](LibCarla/source/carla/client/detail/Client.cpp) · [`CarlaServer.cpp`](Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Server/CarlaServer.cpp)
+
+</details>
 
 ## Quick start
 
