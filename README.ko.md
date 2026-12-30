@@ -8,9 +8,9 @@
 
 **한국어** · [English](README.md#system-architecture)
 
-CARLA에서 지도를 조회하는 경로와 카메라 영상을 받는 경로는 다릅니다. 두 경로를 따로 확인하면 어느 쪽에서 연결이 끊겼는지 찾을 수 있습니다.
+지도 조회는 요청에 대한 응답으로 끝나지만 카메라 영상은 별도 스트림으로 계속 도착합니다. **지도만 보이고 영상이 없다면** 카메라 생성과 수신 함수 등록부터 확인할 수 있습니다.
 
-[![CARLA · 지도 조회와 카메라 영상 수신 경로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![CARLA · 지도 조회와 카메라 스트림의 통신 경로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

@@ -37,7 +37,7 @@ Use this fork to test a driving client against a simulated town before connectin
 
 [한국어](README.ko.md#시스템-아키텍처) · **English**
 
-CARLA uses different paths for world queries and camera images. Testing each path separately localizes connection problems.
+A map query returns one response. Camera frames arrive continuously over a separate stream. **If the map loads but images do not**, check that the camera was spawned and its callback registered.
 
 [![CARLA · World queries and camera streams](docs/architecture/system.svg)](docs/architecture/system.svg)
 
