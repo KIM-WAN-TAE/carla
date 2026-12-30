@@ -39,9 +39,19 @@ Use this fork to test a driving client against a simulated town before connectin
 
 CARLA uses different paths for world queries and camera images. Testing each path separately localizes connection problems.
 
+[![CARLA · World queries and camera streams](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Connect to the server** · The Unreal server owns the world, vehicles and sensors. The Python client connects to its host and port and requests the current world.
 2. **Check request and response** · The Python binding passes calls to LibCarla, which sends remote procedure calls to the server. Reading the map and server version with `config.py --inspect` tests this round trip.
 3. **Receive sensor frames** · Spawn a camera and register a listener. The simulation delivers frames through a separate stream. If map queries work but images are missing, check camera creation and listener registration.
+
+</details>
+
+<details>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -51,6 +61,8 @@ flowchart TD
     D --> E["Sensor stream"]
     E -->|frames| A
 ```
+
+</details>
 
 <details>
 <summary>Source files</summary>

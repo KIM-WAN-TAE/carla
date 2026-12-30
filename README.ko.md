@@ -10,9 +10,19 @@
 
 CARLA에서 지도를 조회하는 경로와 카메라 영상을 받는 경로는 다릅니다. 두 경로를 따로 확인하면 어느 쪽에서 연결이 끊겼는지 찾을 수 있습니다.
 
+[![CARLA · 지도 조회와 카메라 영상 수신 경로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **서버 연결** · Unreal 서버가 시뮬레이션 세계와 차량·센서의 상태를 관리합니다. Python 클라이언트는 서버 주소와 포트로 연결해 현재 세계를 요청합니다.
 2. **요청과 응답** · Python 호출이 C++ 라이브러리인 LibCarla를 거쳐 원격 호출로 전달됩니다. `config.py --inspect`로 지도와 서버 버전을 읽으면 이 왕복 경로를 확인할 수 있습니다.
 3. **센서 수신** · 카메라를 생성하고 수신 함수를 등록하면 시뮬레이션이 생성한 프레임이 별도 스트림으로 돌아옵니다. 지도는 보이는데 영상이 없다면 센서 생성과 수신 함수 등록을 확인합니다.
+
+</details>
+
+<details>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -22,6 +32,8 @@ flowchart TD
     D --> E["Sensor stream"]
     E -->|frames| A
 ```
+
+</details>
 
 <details>
 <summary>관련 소스와 인터페이스</summary>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="612" viewBox="0 0 920 612" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">CARLA · World queries and camera streams</title><desc id="desc">Python client · Connect to the simulator host and port · LibCarla · Forward Python requests through the C++ RPC client · Unreal server · Simulate the world, vehicles and sensors · RPC response · Return the map and server version · Sensor stream · Deliver camera frames to a callback · Deliver frames to the registered Python callback</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="612" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="99" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="75.5" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="83">CARLA</text>
+<text x="144" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="743">World queries and camera streams</text>
+<rect x="63.0" y="84" width="794.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(80.0 112.16) scale(1.32)" d="M2 4H22V17H2ZM8 21H16M12 17V21" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="714.0">Python client</text>
+<text x="126.0" y="150" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="714.0">Connect to the simulator host and port</text>
+<rect x="63.0" y="206" width="794.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(80.0 234.16) scale(1.32)" d="M3 7H21M17 3L21 7L17 11M21 17H3M7 13L3 17L7 21" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="714.0">LibCarla</text>
+<text x="126.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="714.0">Forward Python requests through the C++ RPC client</text>
+<path d="M460.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="63.0" y="328" width="794.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(80.0 356.16) scale(1.32)" d="M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126.0" y="365" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="714.0">Unreal server</text>
+<text x="126.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="714.0">Simulate the world, vehicles and sensors</text>
+<path d="M460.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="63.0" y="450" width="381.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(80.0 478.16) scale(1.32)" d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="301.0">RPC response</text>
+<text x="126.0" y="516" font-size="19.6" fill="#30465d" text-anchor="start" font-weight="400" data-max="301.0">Return the map and server version</text>
+<rect x="476.0" y="450" width="381.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(493.0 478.16) scale(1.32)" d="M2 7H6L8 4H16L18 7H22V20H2Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="301.0">Sensor stream</text>
+<text x="539.0" y="516" font-size="18.9" fill="#30465d" text-anchor="start" font-weight="400" data-max="301.0">Deliver camera frames to a callback</text>
+<path d="M253.5 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M666.5 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M857.0 494H884Q894 494 894 484V138Q894 128 884 128H860.0" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+<path d="M194.48859375 581h36" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+<text x="246.48859375" y="587" font-size="19" fill="#3a5872" text-anchor="start" font-weight="700" data-max="900">Deliver frames to the registered Python callback</text>
+</svg>
